@@ -1,9 +1,10 @@
 use cosmic::app::Core;
+use cosmic::iced::platform_specific::shell::wayland::commands::blur::blur;
 use cosmic::iced::platform_specific::shell::wayland::commands::popup::{
     destroy_popup, get_popup,
 };
 use cosmic::iced::window::Id;
-use cosmic::iced::{Alignment, Length, Limits};
+use cosmic::iced::{Alignment, Length, Limits, Point, Rectangle, Size};
 use cosmic::widget::{button, divider, icon, scrollable, text, Column, Row};
 use cosmic::{theme, Action, Element, Task};
 use std::fs;
@@ -85,7 +86,17 @@ impl cosmic::Application for PlacesApplet {
                         .max_width(340.0)
                         .min_height(60.0)
                         .max_height(480.0);
-                    get_popup(popup_settings)
+                    let popup_task = get_popup(popup_settings);
+                    // Request compositor blur for the popup via ext-background-effect-v1.
+                    // The compositor clips this region to the popup surface size.
+                    let blur_task = blur(
+                        new_id,
+                        Some(vec![Rectangle::new(
+                            Point::ORIGIN,
+                            Size::new(4096.0, 4096.0),
+                        )]),
+                    );
+                    Task::batch([popup_task, blur_task.discard()])
                 };
             }
             Message::PopupClosed(id) => {
