@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.example.CosmicAppletPlaces</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Places</name>
+  <summary>Quick menu of folders in your home directory</summary>
+  <description>
+    <p>A COSMIC desktop panel applet that displays a Places button on the panel and opens a menu of the folders in your home directory.</p>
+  </description>
+  <provides>
+    <id>com.system76.CosmicApplet</id>
+  </provides>
+</component>

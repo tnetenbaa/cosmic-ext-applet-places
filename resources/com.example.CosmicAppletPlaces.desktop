@@ -1,0 +1,14 @@
+[Desktop Entry]
+Name=Places
+Comment=Quick menu of folders in your home directory
+Type=Application
+Exec=cosmic-applet-places
+Terminal=false
+Categories=COSMIC;
+Keywords=COSMIC;Applet;Places;Folders;Home;
+StartupNotify=true
+NoDisplay=true
+X-CosmicApplet=true
+X-CosmicShrinkable=true
+X-CosmicHoverPopup=Auto
+X-OverflowPriority=10

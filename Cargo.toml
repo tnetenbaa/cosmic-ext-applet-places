@@ -1,0 +1,19 @@
+[package]
+name = "cosmic-applet-places"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "A COSMIC desktop panel applet that lists folders in your home directory."
+
+[dependencies]
+libcosmic = { git = "https://github.com/pop-os/libcosmic.git", default-features = false, features = [
+    "applet",
+    "multi-window",
+    "tokio",
+    "wayland",
+    "winit",
+] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
